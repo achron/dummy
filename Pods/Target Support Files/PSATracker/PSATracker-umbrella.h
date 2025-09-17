@@ -10,6 +10,9 @@
 #endif
 #endif
 
+#import "PSATracker.h"
+#import "PSANotificationContent.h"
+#import "PSANotificationService.h"
 
 FOUNDATION_EXPORT double PSATrackerVersionNumber;
 FOUNDATION_EXPORT const unsigned char PSATrackerVersionString[];
