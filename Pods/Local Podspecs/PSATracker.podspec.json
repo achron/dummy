@@ -1,0 +1,41 @@
+{
+  "name": "PSATracker",
+  "version": "1.0.0",
+  "summary": "Tracker module with Notification components",
+  "homepage": "https://github.com/achron/notification-pods",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": {
+    "achron": "you@example.com"
+  },
+  "source": {
+    "git": "https://github.com/achron/notification-pods.git",
+    "branch": "master"
+  },
+  "platforms": {
+    "ios": "12.0"
+  },
+  "requires_arc": true,
+  "dependencies": {
+    "FMDB": [],
+    "Firebase/Core": [],
+    "Firebase/Messaging": [],
+    "Firebase/Analytics": []
+  },
+  "subspecs": [
+    {
+      "name": "Core",
+      "source_files": "PSATracker/**/*.{h,m,swift}"
+    },
+    {
+      "name": "NotificationContent",
+      "source_files": "PSANotificationContent/**/*.{h,m,swift}"
+    },
+    {
+      "name": "NotificationService",
+      "source_files": "PSANotificationService/**/*.{h,m,swift}"
+    }
+  ]
+}
