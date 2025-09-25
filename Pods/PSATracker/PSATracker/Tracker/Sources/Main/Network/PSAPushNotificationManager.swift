@@ -99,39 +99,31 @@ extension PSAPushNotificationManager: UNUserNotificationCenterDelegate {
         let userInfo = notification.request.content.userInfo
         print("Notification received: \(userInfo)")
         // Tracker event
-        if let pnType = userInfo["pn_type"] as? String, pnType != "PUSH-NOTIFICATION-SEND-TEST" {
-            let payload = createSnowplowPayload(from: userInfo, eventType: "notification-delivered")
-            TrackerManager.shared.notificationReceivedEvernt(data: payload)
+        if let pnType = userInfo["pn_type"] as? String,
+           pnType == "PUSH-NOTIFICATION-SEND-TEST" {
+            completionHandler([])
+            return
         }
+
+        let payload = NotificationTrackingPayloadBuilder.payload(from: userInfo, eventType: .delivered)
+        TrackerManager.shared.notificationReceivedEvernt(data: payload)
         completionHandler([])
     }
-    
+
     public func userNotificationCenter(_ center: UNUserNotificationCenter,
                                        didReceive response: UNNotificationResponse,
                                        withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
         print("Notification response: \(userInfo)")
-        if let pnType = userInfo["pn_type"] as? String, pnType != "PUSH-NOTIFICATION-SEND-TEST" {
-            let payload = createSnowplowPayload(from: userInfo, eventType: "notification-clicked")
-            TrackerManager.shared.notificationOpenedEvernt(data: payload)
+        if let pnType = userInfo["pn_type"] as? String,
+           pnType == "PUSH-NOTIFICATION-SEND-TEST" {
+            completionHandler()
+            return
         }
+
+        let payload = NotificationTrackingPayloadBuilder.payload(from: userInfo, eventType: .clicked)
+        TrackerManager.shared.notificationOpenedEvernt(data: payload)
         completionHandler()
-    }
-    
-    private func createSnowplowPayload(from userInfo: [AnyHashable: Any], eventType: String) -> [String: Any] {
-        return [
-            "campaign_id": userInfo["psa_campaign_id"] as? String ?? NSNull(),
-            "user_id": NSNull(),
-            "event_type": eventType,
-            "club": userInfo["club"] as? String ?? NSNull(),
-            "environment": userInfo["environment"] as? String ?? NSNull(),
-            "customer_key": userInfo["customer_key"] as? String ?? NSNull(),
-            "reasons": NSNull(),
-            "campaign_source": "PUSH-NOTIFICATION",
-            "platform_name": "ios",
-            "click_url": userInfo["click_url"] as? String ?? NSNull(),
-            "domain_userid": userInfo["_id"] as? String ?? NSNull()
-        ]
     }
 }
 
@@ -149,6 +141,15 @@ extension PSAPushNotificationManager: MessagingDelegate {
         // Обработка кастомных данных
         Messaging.messaging().appDidReceiveMessage(userInfo)
         print("Received push: \(userInfo)")
+
+        if let pnType = userInfo["pn_type"] as? String,
+           pnType == "PUSH-NOTIFICATION-SEND-TEST" {
+            completionHandler(.noData)
+            return
+        }
+
+        let payload = NotificationTrackingPayloadBuilder.payload(from: userInfo, eventType: .received)
+        TrackerManager.shared.notificationReceivedEvernt(data: payload)
 
         completionHandler(.newData)
     }

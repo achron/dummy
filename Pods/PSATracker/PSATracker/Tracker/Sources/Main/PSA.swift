@@ -33,7 +33,6 @@ public class PSATracker: NSObject {
         self.setupTracker()
         self.setupNotifications()
         _ = Preference.shared
-    //    PSATracker.initialize()
         TrackerManager.shared.initializeTracker()
         TrackerManager.shared.loginEvent()
         TrackerManager.shared.userEvent()
@@ -41,7 +40,6 @@ public class PSATracker: NSObject {
     // MARK: - Tracker
     private func setupTracker() {
         PSATracker.initialize(apiKey: self.apiKey ?? "")
-        print("Tracker initialized with key: \(apiKey ?? "")")
     }
     // MARK: - Push Notifications
     private func setupNotifications() {
@@ -81,8 +79,6 @@ public class PSATracker: NSObject {
         Preference.userToken = userToken
         Preference.isLogedIn = isLogedIn
         
-        print("Preferences updated: email=\(email), userId=\(userId), token=\(userToken)")
-        
         PSATracker.shared.loginEvent()
         PSATracker.shared.userEvent()
     }
@@ -111,9 +107,7 @@ public class PSATracker: NSObject {
     public func didRegisterForRemoteNotifications(_ deviceToken: Data) {
         Messaging.messaging().apnsToken = deviceToken
     }
-    public func didFailToRegisterForRemoteNotifications(_ error: Error) {
-        print("Failed to register for remote notifications: \(error)")
-    }
+    public func didFailToRegisterForRemoteNotifications(_ error: Error) {}
     public func handleRemoteNotification(_ userInfo: [AnyHashable: Any],
                                          completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
 
@@ -123,7 +117,23 @@ public class PSATracker: NSObject {
     }
     // MARK: - Tracker events
     private func trackNotificationEvent(userInfo: [AnyHashable: Any], type: String) {
-        print("Tracking notification \(type): \(userInfo)")
+        guard let eventType = NotificationTrackingEventType(type: type) else {
+            return
+        }
+
+        if let pnType = userInfo["pn_type"] as? String,
+           pnType == "PUSH-NOTIFICATION-SEND-TEST" {
+            return
+        }
+
+        let payload = NotificationTrackingPayloadBuilder.payload(from: userInfo, eventType: eventType)
+
+        switch eventType {
+        case .clicked:
+            TrackerManager.shared.notificationOpenedEvernt(data: payload)
+        case .received, .delivered:
+            TrackerManager.shared.notificationReceivedEvernt(data: payload)
+        }
     }
     public static func initialize(apiKey: String) {
         if FirebaseApp.app() == nil {
