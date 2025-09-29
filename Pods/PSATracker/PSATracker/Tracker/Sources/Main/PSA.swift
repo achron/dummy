@@ -28,6 +28,9 @@ public class PSATracker: NSObject {
     public static let shared = PSATracker()
     private override init() { super.init() }
     private var apiKey: String?
+    private var notificationDeepLinkHandler: ((URL) -> Bool)?
+    private var notificationPresentationValidator: (() -> Bool)?
+    private var screenContextProvider: (() -> String?)?
     public func initialize(apiKey: String) {
         self.apiKey = apiKey
         self.setupTracker()
@@ -78,9 +81,33 @@ public class PSATracker: NSObject {
         Preference.userId = userId
         Preference.userToken = userToken
         Preference.isLogedIn = isLogedIn
-        
+
         PSATracker.shared.loginEvent()
         PSATracker.shared.userEvent()
+    }
+
+    public func setNotificationDeepLinkHandler(_ handler: @escaping (URL) -> Bool) {
+        notificationDeepLinkHandler = handler
+    }
+
+    public func setNotificationPresentationValidator(_ validator: @escaping () -> Bool) {
+        notificationPresentationValidator = validator
+    }
+
+    public func setScreenContextProvider(_ provider: @escaping () -> String?) {
+        screenContextProvider = provider
+    }
+
+    func handleInAppNotificationDeepLink(_ url: URL) -> Bool {
+        return notificationDeepLinkHandler?(url) ?? false
+    }
+
+    func shouldDisplayInAppNotificationBanner() -> Bool {
+        return notificationPresentationValidator?() ?? true
+    }
+
+    func currentScreenContextIdentifier() -> String? {
+        return screenContextProvider?()
     }
 
     public func getPreferenceEmail() -> String {
@@ -140,12 +167,7 @@ public class PSATracker: NSObject {
             FirebaseApp.configure()
         }
         PSAPushNotificationManager.shared.registerForPushNotifications()
-        
-        InAppNotificationAPI.shared.fetchNotifications { notifications in
-            if let first = notifications?.first {
-                InAppNotificationManager.shared.showNotification(first)
-            }
-        }
+        InAppNotificationPollingScheduler.shared.start()
     }
     
     /// Remote Configuration

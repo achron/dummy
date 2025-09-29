@@ -77,13 +77,7 @@ static let shared = TrackerManager()
         guard let payload = data as? [String: Any] else {
             return
         }
-        print(payload,"finalPayload")
-        let event = SelfDescribing(
-            schema: "iglu:com.proemsportsanalytics/notification_event/jsonschema/1-0-0",
-            payload: payload
-        )
-
-         tracker?.track(event)
+        trackNotificationEvent(with: payload)
     }
 
      func notificationOpenedEvernt(data: [AnyHashable: Any]) {
@@ -91,12 +85,19 @@ static let shared = TrackerManager()
             print("Invalid data format for notificationOpenedEvernt")
             return
         }
-         print(payload)
+        trackNotificationEvent(with: payload)
+    }
+
+    func notificationLifecycleEvent(data: [String: Any]) {
+        trackNotificationEvent(with: data)
+    }
+
+    private func trackNotificationEvent(with payload: [String: Any]) {
         let event = SelfDescribing(
             schema: "iglu:com.proemsportsanalytics/notification_event/jsonschema/1-0-0",
             payload: payload
         )
-       tracker?.track(event)
+        tracker?.track(event)
     }
 
      func updateFcm() {

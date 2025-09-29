@@ -48,11 +48,38 @@ class InAppNotificationAPI {
 class InAppNotificationManager {
     static let shared = InAppNotificationManager()
     private init() {}
-    
+
+    func shouldDisplay(_ notification: InAppNotification) -> Bool {
+        guard PSATracker.shared.shouldDisplayInAppNotificationBanner() else { return false }
+
+        guard let rules = notification.contextRules else {
+            return true
+        }
+
+        guard let currentContext = PSATracker.shared.currentScreenContextIdentifier() else {
+            return rules.allowedScreens.isEmpty
+        }
+
+        if !rules.excludedScreens.isEmpty, rules.excludedScreens.contains(currentContext) {
+            return false
+        }
+
+        if !rules.allowedScreens.isEmpty, !rules.allowedScreens.contains(currentContext) {
+            return false
+        }
+
+        return true
+    }
+
     func showNotification(_ notification: InAppNotification) {
+        guard shouldDisplay(notification) else { return }
+
         InAppNotificationBannerWindow.shared.present(notification: notification) { deepLink in
             guard let url = URL(string: deepLink) else { return }
-            UIApplication.shared.open(url)
+            let handled = PSATracker.shared.handleInAppNotificationDeepLink(url)
+            if !handled {
+                UIApplication.shared.open(url)
+            }
         }
     }
 }
