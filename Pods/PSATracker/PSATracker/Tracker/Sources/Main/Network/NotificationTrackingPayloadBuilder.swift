@@ -4,6 +4,9 @@ enum NotificationTrackingEventType: String {
     case received
     case delivered
     case clicked
+    case impression
+    case dismissed
+    case deepLink
 
     init?(type: String) {
         switch type.lowercased() {
@@ -13,6 +16,12 @@ enum NotificationTrackingEventType: String {
             self = .delivered
         case "clicked":
             self = .clicked
+        case "impression":
+            self = .impression
+        case "dismissed":
+            self = .dismissed
+        case "deep_link", "deep-link", "deeplink":
+            self = .deepLink
         default:
             return nil
         }
@@ -26,6 +35,12 @@ enum NotificationTrackingEventType: String {
             return "notification-delivered"
         case .clicked:
             return "notification-clicked"
+        case .impression:
+            return "notification-impression"
+        case .dismissed:
+            return "notification-dismissed"
+        case .deepLink:
+            return "notification-deep-link"
         }
     }
 }

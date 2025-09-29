@@ -130,6 +130,8 @@ final class InAppNotificationBannerWindow {
     private var topConstraint: NSLayoutConstraint?
     private var hideWorkItem: DispatchWorkItem?
     private var offscreenTopConstant: CGFloat = -200
+    private var currentNotification: InAppNotification?
+    private var hasTrackedDismiss = false
 
     private init() {}
 
@@ -144,14 +146,21 @@ final class InAppNotificationBannerWindow {
             bannerView.translatesAutoresizingMaskIntoConstraints = false
 
             bannerView.onAction = { [weak self] in
+                guard let self else { return }
+                InAppNotificationLifecycleTracker.shared.track(event: .click, notification: notification)
                 if let link = notification.deepLink {
+                    if let url = URL(string: link) {
+                        InAppNotificationLifecycleTracker.shared.track(event: .deepLink,
+                                                                      notification: notification,
+                                                                      metadata: ["deep_link_url": url.absoluteString])
+                    }
                     deepLinkHandler?(link)
                 }
-                self?.hide(animated: true)
+                self.hide(animated: true, reason: .action)
             }
 
             bannerView.onClose = { [weak self] in
-                self?.hide(animated: true)
+                self?.hide(animated: true, reason: .user)
             }
 
             containerView.addSubview(bannerView)
@@ -182,15 +191,19 @@ final class InAppNotificationBannerWindow {
             }
 
             bannerView.alpha = 0
-            UIView.animate(withDuration: 0.2) {
+            UIView.animate(withDuration: 0.2, animations: {
                 bannerView.alpha = 1
-            }
+            }, completion: { _ in
+                InAppNotificationLifecycleTracker.shared.track(event: .impression, notification: notification)
+            })
 
             self.bannerView = bannerView
             self.topConstraint = top
+            self.currentNotification = notification
+            self.hasTrackedDismiss = false
 
             let workItem = DispatchWorkItem { [weak self] in
-                self?.hide(animated: true)
+                self?.hide(animated: true, reason: .automatic)
             }
             self.hideWorkItem = workItem
             DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: workItem)
@@ -200,6 +213,8 @@ final class InAppNotificationBannerWindow {
     private func prepareForNewPresentation() {
         hideWorkItem?.cancel()
         hideWorkItem = nil
+
+        trackDismissIfNeeded(reason: .replaced)
 
         bannerView?.removeFromSuperview()
         bannerView = nil
@@ -239,7 +254,7 @@ final class InAppNotificationBannerWindow {
         return window
     }
 
-    func hide(animated: Bool) {
+    func hide(animated: Bool, reason: InAppNotificationDismissReason = .unknown) {
         DispatchQueue.main.async {
             guard let containerView = self.bannerWindow?.rootViewController?.view,
                   let bannerView = self.bannerView,
@@ -249,6 +264,7 @@ final class InAppNotificationBannerWindow {
             }
 
             self.hideWorkItem?.cancel()
+            self.trackDismissIfNeeded(reason: reason)
 
             let animations = {
                 topConstraint.constant = self.offscreenTopConstant
@@ -280,5 +296,15 @@ final class InAppNotificationBannerWindow {
         hideWorkItem = nil
         bannerWindow?.isHidden = true
         bannerWindow = nil
+        currentNotification = nil
+        hasTrackedDismiss = false
+    }
+
+    private func trackDismissIfNeeded(reason: InAppNotificationDismissReason) {
+        guard !hasTrackedDismiss, let notification = currentNotification else { return }
+        hasTrackedDismiss = true
+        InAppNotificationLifecycleTracker.shared.track(event: .dismissed,
+                                                       notification: notification,
+                                                       metadata: ["dismiss_reason": reason.rawValue])
     }
 }
