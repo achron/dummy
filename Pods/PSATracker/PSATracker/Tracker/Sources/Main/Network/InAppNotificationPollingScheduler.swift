@@ -28,6 +28,9 @@ final class InAppNotificationPollingScheduler {
             self.timer = nil
             self.currentInterval = self.minInterval
             self.isPolling = false
+            self.lock.lock()
+            self.displayedNotificationIds.removeAll()
+            self.lock.unlock()
         }
     }
 
