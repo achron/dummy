@@ -5,68 +5,85 @@ import PSATracker
 import FirebaseCore
 
 class TrackerManager {
-     var tracker: TrackerController?
-static let shared = TrackerManager()
+    enum TrackerInitializationError: Error {
+        case invalidURL
+        case requestFailed(Error)
+        case missingData
+        case invalidJSON
+        case trackerDisabled
+        case trackerCreationFailed
+        case missingEnableFlag
+    }
+
+    var tracker: TrackerController?
+    static let shared = TrackerManager()
     private init (){
         debugPrint("SUCCESS: Tracker initialized from init()")
         initializeTracker()
     }
-     func initializeTracker() {
+    func initializeTracker(completion: ((Result<TrackerController, Error>) -> Void)? = nil) {
         guard let url = URL(string: "https://psapn.proemsports.com/api/ccgt/tracker/ios/") else {
+            print("Failed to initialize tracker: invalid configuration URL")
+            completion?(.failure(TrackerInitializationError.invalidURL))
             return
         }
 
         let task = URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
+                print("Failed to fetch tracker configuration: \(error.localizedDescription)")
+                completion?(.failure(TrackerInitializationError.requestFailed(error)))
                 return
-            }
-
-            if let httpResponse = response as? HTTPURLResponse {
             }
 
             guard let data = data else {
+                print("Failed to initialize tracker: empty configuration response")
+                completion?(.failure(TrackerInitializationError.missingData))
                 return
             }
 
-            if let rawResponse = String(data: data, encoding: .utf8) {
-               
-            }
-
             do {
-        
                 if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
-
-
-                    if let enableTracker = json["constants"] as? String {
-                        
-                        if enableTracker == "p" {
-            
-                            self.tracker = PSATracker.createTracker(namespace: "psa-swift", endpoint: "https://psasdk.proemsportsanalytics.com") {
-                                TrackerConfiguration()
-                                    .appId("72946530")
-                                    .base64Encoding(true)
-                                    .sessionContext(true)
-                                    .platformContext(true)
-                                    .lifecycleAutotracking(true)
-                                    .screenViewAutotracking(true)
-                                    .screenContext(true)
-                                    .applicationContext(true)
-                                    .exceptionAutotracking(true)
-                                    .installAutotracking(true)
-                                    .userAnonymisation(false)
-                            }
-                            print("Tracker initialized successfully")
-                        } else {
-                            print("Tracker disabled based on API response")
-                        }
-                    } else {
-                        print("`enableTracker` key not found in API response")
+                    guard let enableTracker = json["constants"] as? String else {
+                        print("Failed to initialize tracker: `constants` flag missing in response")
+                        completion?(.failure(TrackerInitializationError.missingEnableFlag))
+                        return
                     }
+
+                    guard enableTracker == "p" else {
+                        print("Tracker disabled based on API response")
+                        completion?(.failure(TrackerInitializationError.trackerDisabled))
+                        return
+                    }
+
+                    guard let tracker = PSATracker.createTracker(namespace: "psa-swift", endpoint: "https://psasdk.proemsportsanalytics.com") {
+                        TrackerConfiguration()
+                            .appId("72946530")
+                            .base64Encoding(true)
+                            .sessionContext(true)
+                            .platformContext(true)
+                            .lifecycleAutotracking(true)
+                            .screenViewAutotracking(true)
+                            .screenContext(true)
+                            .applicationContext(true)
+                            .exceptionAutotracking(true)
+                            .installAutotracking(true)
+                            .userAnonymisation(false)
+                    } else {
+                        print("Failed to initialize tracker: tracker creation returned nil")
+                        completion?(.failure(TrackerInitializationError.trackerCreationFailed))
+                        return
+                    }
+
+                    self.tracker = tracker
+                    print("Tracker initialized successfully")
+                    completion?(.success(tracker))
                 } else {
                     print("Unable to parse API response as JSON")
+                    completion?(.failure(TrackerInitializationError.invalidJSON))
                 }
             } catch {
                 print("Failed to parse API response with error: \(error.localizedDescription)")
+                completion?(.failure(error))
             }
         }
 
