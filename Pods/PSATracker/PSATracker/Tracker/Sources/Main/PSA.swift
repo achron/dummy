@@ -1,4 +1,7 @@
 import Foundation
+#if os(iOS)
+import UIKit
+#endif
 #if os(iOS) || os(macOS)
 import WebKit
 import UserNotifications
@@ -516,16 +519,10 @@ extension PSATracker: UNUserNotificationCenterDelegate, MessagingDelegate {
     }
     
     public static func initialize(application: UIApplication, launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
-        // Firebase Config
         if FirebaseApp.app() == nil {
             FirebaseApp.configure()
         }
-        // Регистрируем пуши
-        UNUserNotificationCenter.current().delegate = shared
-        Messaging.messaging().delegate = shared
-        application.registerForRemoteNotifications()
-        // Создаём кастомные категории действий (как у тебя уже есть)
-        shared.setupNotifications()
+        PSAPushNotificationManager.shared.registerForPushNotifications(application: application)
         print("PSATracker initialized with Firebase and Push Notifications")
     }
 }

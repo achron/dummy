@@ -19,18 +19,21 @@ public class PSAPushNotificationManager: NSObject {
     }
     
     // MARK: - Notifications Setup
-    public func configure(application: UIApplication) {
+    public func registerForPushNotifications(application: UIApplication = UIApplication.shared) {
         UNUserNotificationCenter.current().delegate = self
         Messaging.messaging().delegate = self
-        
+
         let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
-        UNUserNotificationCenter.current().requestAuthorization(options: authOptions) { granted, error in
+        UNUserNotificationCenter.current().requestAuthorization(options: authOptions) { _, error in
             if let error = error {
                 print("Notification authorization error: \(error)")
             }
         }
-        application.registerForRemoteNotifications()
-        
+
+        DispatchQueue.main.async {
+            application.registerForRemoteNotifications()
+        }
+
         // Категории уведомлений
         let action1 = UNNotificationAction(identifier: "action_1", title: "Back", options: [])
         let action2 = UNNotificationAction(identifier: "action_2", title: "Next", options: [])
@@ -40,6 +43,11 @@ public class PSAPushNotificationManager: NSObject {
                                               intentIdentifiers: [],
                                               options: [])
         UNUserNotificationCenter.current().setNotificationCategories([category])
+    }
+
+    @available(*, deprecated, message: "Use registerForPushNotifications() instead.")
+    public func configure(application: UIApplication) {
+        registerForPushNotifications(application: application)
     }
     
     // MARK: - Firebase Dynamic Setup
