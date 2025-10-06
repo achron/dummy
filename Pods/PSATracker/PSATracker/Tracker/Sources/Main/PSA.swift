@@ -36,9 +36,15 @@ public class PSATracker: NSObject {
         self.setupTracker()
         self.setupNotifications()
         _ = Preference.shared
-        TrackerManager.shared.initializeTracker()
-        TrackerManager.shared.loginEvent()
-        TrackerManager.shared.userEvent()
+        TrackerManager.shared.initializeTracker { result in
+            switch result {
+            case .success:
+                TrackerManager.shared.loginEvent()
+                TrackerManager.shared.userEvent()
+            case .failure(let error):
+                print("Tracker initialization failed: \(error.localizedDescription)")
+            }
+        }
     }
     // MARK: - Tracker
     private func setupTracker() {
