@@ -5,9 +5,15 @@ workflows:
     environment:
       xcode: latest
       cocoapods: default
+      groups:
+        - apple-credentials
+        - app-store-connect
       vars:
         XCODE_WORKSPACE: "dummy.xcworkspace"
         XCODE_SCHEME: "dummy"
+        BUNDLE_IDENTIFIER: "com.app.psa"
+        APP_STORE_CONNECT_KEY_ID: "UBYA28T4ZY"
+        APP_STORE_CONNECT_KEY_PATH: "$CM_BUILD_DIR/AuthKey_UBYA28T4ZY.p8"
     triggering:
       events:
         - push
@@ -19,6 +25,16 @@ workflows:
       - name: Install CocoaPods dependencies
         script: |
           pod install
+      - name: Configure automatic code signing credentials
+        script: |
+          set -euo pipefail
+          mkdir -p "$HOME/private_keys"
+          cp "$APP_STORE_CONNECT_KEY_PATH" "$HOME/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_IDENTIFIER" \
+            --type IOS_APP_DEVELOPMENT \
+            --create
+          keychain add-certificates
       - name: Run unit tests on iOS simulator
         script: |
           xcodebuild test \
@@ -26,19 +42,20 @@ workflows:
             -scheme "$XCODE_SCHEME" \
             -sdk iphonesimulator \
             -destination 'platform=iOS Simulator,name=iPhone 14,OS=16.4'
-      - name: Build debug app for iOS devices
+      - name: Build debug app for iOS simulator
         script: |
           xcodebuild \
             -workspace "$XCODE_WORKSPACE" \
             -scheme "$XCODE_SCHEME" \
             -configuration Debug \
-            -sdk iphoneos \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
+            -sdk iphonesimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 14,OS=16.4' \
+            CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            -allowProvisioningUpdates \
             build
     artifacts:
-      - build/Build/Products/Debug-iphoneos/*.app
+      - build/Build/Products/Debug-iphonesimulator/*.app
     publishing:
       email:
         recipients:
