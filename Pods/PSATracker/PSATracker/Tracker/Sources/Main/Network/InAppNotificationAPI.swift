@@ -47,6 +47,9 @@ class InAppNotificationAPI {
 
 class InAppNotificationManager {
     static let shared = InAppNotificationManager()
+
+    private weak var presentedController: UIViewController?
+
     private init() {}
 
     func shouldDisplay(_ notification: InAppNotification) -> Bool {
@@ -71,15 +74,100 @@ class InAppNotificationManager {
         return true
     }
 
-    func showNotification(_ notification: InAppNotification) {
+    func showNotification(_ notification: InAppNotification,
+                          deepLinkHandler: ((URL) -> Bool)? = nil) {
         guard shouldDisplay(notification) else { return }
 
-        InAppNotificationBannerWindow.shared.present(notification: notification) { deepLink in
-            guard let url = URL(string: deepLink) else { return }
-            let handled = PSATracker.shared.handleInAppNotificationDeepLink(url)
-            if !handled {
-                UIApplication.shared.open(url)
+        let lowercaseType = notification.type.lowercased()
+        switch lowercaseType {
+        case "basic":
+            presentController(BasicInAppNotificationViewController(notification: notification),
+                              notification: notification,
+                              deepLinkHandler: deepLinkHandler)
+        case "banner":
+            presentBasic(notification, deepLinkHandler: deepLinkHandler)
+        case "interstitial":
+            presentController(InterstitialInAppNotificationViewController(notification: notification),
+                              notification: notification,
+                              deepLinkHandler: deepLinkHandler)
+        case "leadgen":
+            presentController(LeadgenInAppNotificationViewController(notification: notification),
+                              notification: notification,
+                              deepLinkHandler: deepLinkHandler)
+        case "rating":
+            presentController(RatingInAppNotificationViewController(notification: notification),
+                              notification: notification,
+                              deepLinkHandler: deepLinkHandler)
+        case "html":
+            presentController(HTMLInAppNotificationViewController(notification: notification),
+                              notification: notification,
+                              deepLinkHandler: deepLinkHandler)
+        default:
+            presentBasic(notification, deepLinkHandler: deepLinkHandler)
+        }
+    }
+
+    private func presentBasic(_ notification: InAppNotification,
+                              deepLinkHandler: ((URL) -> Bool)?) {
+        InAppNotificationBannerWindow.shared.present(notification: notification) { [weak self] deepLink in
+            self?.handleDeepLinkIfNeeded(deepLink,
+                                         notification: notification,
+                                         deepLinkHandler: deepLinkHandler)
+        }
+    }
+
+    private func presentController(_ controller: BaseInAppNotificationViewController,
+                                   notification: InAppNotification,
+                                   deepLinkHandler: ((URL) -> Bool)?) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+
+            let presentationBlock = {
+                controller.deepLinkAction = { [weak self] link in
+                    self?.handleDeepLinkIfNeeded(link,
+                                                 notification: notification,
+                                                 deepLinkHandler: deepLinkHandler)
+                }
+
+                controller.onDismiss = { [weak self] _ in
+                    self?.presentedController = nil
+                }
+
+                guard let presenter = UIApplication.topMostViewController() else { return }
+                presenter.present(controller, animated: false)
+                self.presentedController = controller
             }
+
+            if let baseController = self.presentedController as? BaseInAppNotificationViewController {
+                baseController.handleDismiss(reason: .replaced, animated: false) { [weak self] in
+                    self?.presentedController = nil
+                    presentationBlock()
+                }
+                return
+            }
+
+            if let presentedController = self.presentedController {
+                presentedController.dismiss(animated: false) { [weak self] in
+                    self?.presentedController = nil
+                    presentationBlock()
+                }
+                return
+            }
+
+            presentationBlock()
+        }
+    }
+
+    private func handleDeepLinkIfNeeded(_ deepLink: String,
+                                         notification: InAppNotification,
+                                         deepLinkHandler: ((URL) -> Bool)?) {
+        guard let url = URL(string: deepLink) else { return }
+        let handledByExternal = deepLinkHandler?(url) ?? false
+        if handledByExternal { return }
+
+        let handledByTracker = PSATracker.shared.handleInAppNotificationDeepLink(url)
+        if !handledByTracker {
+            UIApplication.shared.open(url)
         }
     }
 }

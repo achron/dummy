@@ -294,8 +294,15 @@
 		50AF62344F5BFB8E6D3F2BD269367E77 /* FIRMessagingAuthKeychain.m in Sources */ = {isa = PBXBuildFile; fileRef = 01DDD2E190FD3AFB19CB9C7220F037EE /* FIRMessagingAuthKeychain.m */; };
 		50B8EBAE174931FF8D0075F03419353D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7CAD26DB7EEED82C3EA3B5CF8919F509 /* PrivacyInfo.xcprivacy */; };
 		51600B8981DAFB8C956495E86BD5675D /* FIRLibrary.h in Headers */ = {isa = PBXBuildFile; fileRef = E74115317FF1C46CE2D7911DB4ADC725 /* FIRLibrary.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		51A5ACB36328A8964396AC1AB078B7A8 /* InAppNotificationAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */; };
-		524E2E7ABD52874B06C8644AF2955AEE /* FMDB-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 53C10462E497065B1392F44A87E467CA /* FMDB-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+                51A5ACB36328A8964396AC1AB078B7A8 /* InAppNotificationAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */; };
+                57B6693A72E545F5B0061987 /* BaseInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432CAA4A7E9043C99B7260BB /* BaseInAppNotificationViewController.swift */; };
+                AC817FA139FB4609A255C3F3 /* BasicInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 549FDDEEACB041AA9B01E913 /* BasicInAppNotificationViewController.swift */; };
+                E9C1BE060E09429C921C9DDC /* InterstitialInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4746125C25F2493BB60143A0 /* InterstitialInAppNotificationViewController.swift */; };
+                0D79A32C0CAA43B4B55221F3 /* LeadgenInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C372EA4B46444948DCF775D /* LeadgenInAppNotificationViewController.swift */; };
+                C2022C4564024A7393A27470 /* RatingInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 174A843CF6F84EE6B1B66F07 /* RatingInAppNotificationViewController.swift */; };
+                D0F2BB3B37554EFBB38AAE49 /* HTMLInAppNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CF8CD1B05B5455896A0E5C8 /* HTMLInAppNotificationViewController.swift */; };
+                30E58DB9A2354C2D945D2A1A /* UIApplication+TopMost.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95EDFCBD94340738935E675 /* UIApplication+TopMost.swift */; };
+                524E2E7ABD52874B06C8644AF2955AEE /* FMDB-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 53C10462E497065B1392F44A87E467CA /* FMDB-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		52DC43B19265F1A2832A9613784E986E /* EmitterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF69D74F2ED7744E1CC8FCD22F39DF1 /* EmitterController.swift */; };
 		52E1CE18044E0C63D4BB3D93CBC0C090 /* GULNSData+zlib.m in Sources */ = {isa = PBXBuildFile; fileRef = 38694E51398484A4E2FAD2F28A35D90E /* GULNSData+zlib.m */; };
 		53280D168FA5DC9613070F2213D1EC13 /* FIRInstallationsErrors.h in Headers */ = {isa = PBXBuildFile; fileRef = 9A717E782750D5DF7B1157E37E199809 /* FIRInstallationsErrors.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -1339,12 +1346,19 @@
 		628DA24510D5694E92EBF227B69CC4E3 /* GDTCORLifecycle.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORLifecycle.h; path = GoogleDataTransport/GDTCORLibrary/Internal/GDTCORLifecycle.h; sourceTree = "<group>"; };
 		631865094D1B284C86BAEC04183B3F9C /* FBLPromise+All.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "FBLPromise+All.h"; path = "Sources/FBLPromises/include/FBLPromise+All.h"; sourceTree = "<group>"; };
 		63A0036C5653FCDC258A226F34955C81 /* FIRMessagingAPNSInfo.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRMessagingAPNSInfo.h; path = FirebaseMessaging/Sources/Token/FIRMessagingAPNSInfo.h; sourceTree = "<group>"; };
-		63D978CB7C296E223EEF165DA8D85AC9 /* NetworkConnection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkConnection.swift; path = PSATracker/Tracker/Sources/Main/Network/NetworkConnection.swift; sourceTree = "<group>"; };
-		63E707D4736AA68159126FDBBB841B00 /* GULLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULLogger.h; path = GoogleUtilities/Logger/Public/GoogleUtilities/GULLogger.h; sourceTree = "<group>"; };
-		645CD028E6D1A2C2ACA594035805EAD8 /* FIRInstallationsErrorUtil.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRInstallationsErrorUtil.m; path = FirebaseInstallations/Source/Library/Errors/FIRInstallationsErrorUtil.m; sourceTree = "<group>"; };
-		645FB43AC9B6A7BBC386706C28FCD760 /* GULNetworkInfo.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULNetworkInfo.h; path = GoogleUtilities/Environment/Public/GoogleUtilities/GULNetworkInfo.h; sourceTree = "<group>"; };
-		64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InAppNotificationAPI.swift; path = PSATracker/Tracker/Sources/Main/Network/InAppNotificationAPI.swift; sourceTree = "<group>"; };
-		64B3BC06DD1F73EBA1695E9EAC389B48 /* GDTCORMetricsController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORMetricsController.h; path = GoogleDataTransport/GDTCORLibrary/Private/GDTCORMetricsController.h; sourceTree = "<group>"; };
+                63D978CB7C296E223EEF165DA8D85AC9 /* NetworkConnection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkConnection.swift; path = PSATracker/Tracker/Sources/Main/Network/NetworkConnection.swift; sourceTree = "<group>"; };
+                63E707D4736AA68159126FDBBB841B00 /* GULLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULLogger.h; path = GoogleUtilities/Logger/Public/GoogleUtilities/GULLogger.h; sourceTree = "<group>"; };
+                645CD028E6D1A2C2ACA594035805EAD8 /* FIRInstallationsErrorUtil.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FIRInstallationsErrorUtil.m; path = FirebaseInstallations/Source/Library/Errors/FIRInstallationsErrorUtil.m; sourceTree = "<group>"; };
+                645FB43AC9B6A7BBC386706C28FCD760 /* GULNetworkInfo.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GULNetworkInfo.h; path = GoogleUtilities/Environment/Public/GoogleUtilities/GULNetworkInfo.h; sourceTree = "<group>"; };
+                64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InAppNotificationAPI.swift; path = PSATracker/Tracker/Sources/Main/Network/InAppNotificationAPI.swift; sourceTree = "<group>"; };
+                432CAA4A7E9043C99B7260BB /* BaseInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BaseInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/BaseInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                549FDDEEACB041AA9B01E913 /* BasicInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BasicInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/BasicInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                4746125C25F2493BB60143A0 /* InterstitialInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InterstitialInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/InterstitialInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                9C372EA4B46444948DCF775D /* LeadgenInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LeadgenInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/LeadgenInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                174A843CF6F84EE6B1B66F07 /* RatingInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RatingInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/RatingInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                9CF8CD1B05B5455896A0E5C8 /* HTMLInAppNotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HTMLInAppNotificationViewController.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/HTMLInAppNotificationViewController.swift; sourceTree = "<group>"; };
+                F95EDFCBD94340738935E675 /* UIApplication+TopMost.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UIApplication+TopMost.swift; path = PSATracker/Tracker/Sources/Main/InAppTemplates/UIApplication+TopMost.swift; sourceTree = "<group>"; };
+                64B3BC06DD1F73EBA1695E9EAC389B48 /* GDTCORMetricsController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GDTCORMetricsController.h; path = GoogleDataTransport/GDTCORLibrary/Private/GDTCORMetricsController.h; sourceTree = "<group>"; };
 		64B44CA4D899626CA72A1ACB00AE23CF /* PSATracker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PSATracker.debug.xcconfig; sourceTree = "<group>"; };
 		64EB96FCFB38E4919210D164B659D79E /* PluginConfiguration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PluginConfiguration.swift; path = PSATracker/Tracker/Sources/Main/Configurations/PluginConfiguration.swift; sourceTree = "<group>"; };
 		651505E6A2A2E8CE7C8E15AFD0422113 /* FIRMessagingTokenOperation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FIRMessagingTokenOperation.h; path = FirebaseMessaging/Sources/Token/FIRMessagingTokenOperation.h; sourceTree = "<group>"; };
@@ -2747,7 +2761,14 @@
 				7DE06A83A160091E2C4FC93F79618C94 /* GlobalContextsController.swift */,
 				40567D4FB24DA1879FB6B233E5E0599A /* GlobalContextsControllerImpl.swift */,
 				E1DF730B5C3E7FC13D0358A7AA4A30CE /* HttpMethodOptions.swift */,
-				64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */,
+                           64A1B0D680E61D9C4B8165493833D00C /* InAppNotificationAPI.swift */,
+                           432CAA4A7E9043C99B7260BB /* BaseInAppNotificationViewController.swift */,
+                           549FDDEEACB041AA9B01E913 /* BasicInAppNotificationViewController.swift */,
+                           4746125C25F2493BB60143A0 /* InterstitialInAppNotificationViewController.swift */,
+                           9C372EA4B46444948DCF775D /* LeadgenInAppNotificationViewController.swift */,
+                           174A843CF6F84EE6B1B66F07 /* RatingInAppNotificationViewController.swift */,
+                           9CF8CD1B05B5455896A0E5C8 /* HTMLInAppNotificationViewController.swift */,
+                           F95EDFCBD94340738935E675 /* UIApplication+TopMost.swift */,
 				30093357CA1416D54C96C9F6997C37C2 /* InspectableEvent.swift */,
 				D293A6C7CAF69A7FDF57652F550D6F31 /* InstallTracker.swift */,
 				FCC6C98BAF1CAB4549F84BD7247591E6 /* LifecycleEntity.swift */,
@@ -4445,7 +4466,14 @@
 				362A560AF0ABCD79E260875CF666A340 /* GlobalContextsController.swift in Sources */,
 				BE2C6B3E31CB17FC1E81430382E80F41 /* GlobalContextsControllerImpl.swift in Sources */,
 				9702C67D6427138D5DF8E4B6C15F8F72 /* HttpMethodOptions.swift in Sources */,
-				51A5ACB36328A8964396AC1AB078B7A8 /* InAppNotificationAPI.swift in Sources */,
+                           51A5ACB36328A8964396AC1AB078B7A8 /* InAppNotificationAPI.swift in Sources */,
+                           57B6693A72E545F5B0061987 /* BaseInAppNotificationViewController.swift in Sources */,
+                           AC817FA139FB4609A255C3F3 /* BasicInAppNotificationViewController.swift in Sources */,
+                           E9C1BE060E09429C921C9DDC /* InterstitialInAppNotificationViewController.swift in Sources */,
+                           0D79A32C0CAA43B4B55221F3 /* LeadgenInAppNotificationViewController.swift in Sources */,
+                           C2022C4564024A7393A27470 /* RatingInAppNotificationViewController.swift in Sources */,
+                           D0F2BB3B37554EFBB38AAE49 /* HTMLInAppNotificationViewController.swift in Sources */,
+                           30E58DB9A2354C2D945D2A1A /* UIApplication+TopMost.swift in Sources */,
 				B56FAF44CB048421B7EB09DC16C21C5D /* InspectableEvent.swift in Sources */,
 				90173C290A1136DA59018B273EAEB9F3 /* InstallTracker.swift in Sources */,
 				5F6CE360F0B8DB85A91F036AA17D9C7F /* LifecycleEntity.swift in Sources */,
