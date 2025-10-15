@@ -6,7 +6,7 @@
 	<string>development</string>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.app.psa</string>
+		<string>group.com.app.psa.io</string>
 	</array>
 </dict>
 </plist>

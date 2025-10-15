@@ -7,13 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0782416CFC682E97CBFC74B1 /* Pods_dummy.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01A79473D246A28B2C9F51FE /* Pods_dummy.framework */; };
+		0B25681C2E9F547200878D41 /* GoogleService-Info 2.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0B25681B2E9F547200878D41 /* GoogleService-Info 2.plist */; };
 		6075A5C924B9344E000C297C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6075A5C824B9344E000C297C /* AppDelegate.swift */; };
 		6075A5CB24B9344E000C297C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6075A5CA24B9344E000C297C /* SceneDelegate.swift */; };
 		6075A5CD24B9344E000C297C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6075A5CC24B9344E000C297C /* ViewController.swift */; };
 		6075A5D024B9344E000C297C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6075A5CE24B9344E000C297C /* Main.storyboard */; };
 		6075A5D224B93450000C297C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6075A5D124B93450000C297C /* Assets.xcassets */; };
 		6075A5E324B9418A000C297C /* LoggedUserVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6075A5E224B9418A000C297C /* LoggedUserVC.swift */; };
+		89741247C198F91B4BB53046 /* Pods_dummy.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 12CCCF3C3008806DDC4AA0E5 /* Pods_dummy.framework */; };
 		912BEFD82B6161B900D82574 /* ViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 912BEFD72B6161B900D82574 /* ViewModel.swift */; };
 		9165AFCD2B62B9300038FBB0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9165AFCC2B62B9300038FBB0 /* GoogleService-Info.plist */; };
 		91EAB8D22B602885006928CB /* ApiHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91EAB8D02B602885006928CB /* ApiHandler.swift */; };
@@ -35,8 +36,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		01A79473D246A28B2C9F51FE /* Pods_dummy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_dummy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		0F34166EB4D55D73CEE9A6BB /* Pods-dummy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-dummy.release.xcconfig"; path = "Target Support Files/Pods-dummy/Pods-dummy.release.xcconfig"; sourceTree = "<group>"; };
+		0A39AA03A67AF658A3AA111D /* Pods-dummy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-dummy.debug.xcconfig"; path = "Target Support Files/Pods-dummy/Pods-dummy.debug.xcconfig"; sourceTree = "<group>"; };
+		0B25681B2E9F547200878D41 /* GoogleService-Info 2.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info 2.plist"; sourceTree = "<group>"; };
+		12CCCF3C3008806DDC4AA0E5 /* Pods_dummy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_dummy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6075A5C524B9344E000C297C /* dummy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dummy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6075A5C824B9344E000C297C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6075A5CA24B9344E000C297C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -54,7 +56,7 @@
 		91EAB8D12B602885006928CB /* ApiModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ApiModel.swift; sourceTree = "<group>"; };
 		91EAB9182B603BEC006928CB /* dummy.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = dummy.entitlements; sourceTree = "<group>"; };
 		91EAB9192B603EEA006928CB /* NewUserVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewUserVC.swift; sourceTree = "<group>"; };
-		C4D020D2B03BF886823B22FE /* Pods-dummy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-dummy.debug.xcconfig"; path = "Target Support Files/Pods-dummy/Pods-dummy.debug.xcconfig"; sourceTree = "<group>"; };
+		DEDC81D230C61B68AC8C39AC /* Pods-dummy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-dummy.release.xcconfig"; path = "Target Support Files/Pods-dummy/Pods-dummy.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,7 +64,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0782416CFC682E97CBFC74B1 /* Pods_dummy.framework in Frameworks */,
+				89741247C198F91B4BB53046 /* Pods_dummy.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,7 +77,7 @@
 				91CFE4502B684D9F00AA06E9 /* CoreAudioTypes.framework */,
 				91CFE4322B683F8000AA06E9 /* UserNotifications.framework */,
 				91CFE4342B683F8000AA06E9 /* UserNotificationsUI.framework */,
-				01A79473D246A28B2C9F51FE /* Pods_dummy.framework */,
+				12CCCF3C3008806DDC4AA0E5 /* Pods_dummy.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -102,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				91EAB9182B603BEC006928CB /* dummy.entitlements */,
+				0B25681B2E9F547200878D41 /* GoogleService-Info 2.plist */,
 				6075A5C824B9344E000C297C /* AppDelegate.swift */,
 				9165AFCC2B62B9300038FBB0 /* GoogleService-Info.plist */,
 				6075A5CA24B9344E000C297C /* SceneDelegate.swift */,
@@ -121,8 +124,8 @@
 		FAF44E3060F5626966F31E82 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				C4D020D2B03BF886823B22FE /* Pods-dummy.debug.xcconfig */,
-				0F34166EB4D55D73CEE9A6BB /* Pods-dummy.release.xcconfig */,
+				0A39AA03A67AF658A3AA111D /* Pods-dummy.debug.xcconfig */,
+				DEDC81D230C61B68AC8C39AC /* Pods-dummy.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -134,12 +137,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6075A5D924B93450000C297C /* Build configuration list for PBXNativeTarget "dummy" */;
 			buildPhases = (
-				5CC3B8A7A0833B6DB5F2FA2F /* [CP] Check Pods Manifest.lock */,
+				493A11E9BEF896CA6B6EB5A0 /* [CP] Check Pods Manifest.lock */,
 				6075A5C124B9344E000C297C /* Sources */,
 				6075A5C224B9344E000C297C /* Frameworks */,
 				6075A5C324B9344E000C297C /* Resources */,
 				912BEFEA2B6182EA00D82574 /* Embed Foundation Extensions */,
-				62B05F14D7CFEF5EE3849DD0 /* [CP] Embed Pods Frameworks */,
+				5D80C3CC63E2683880055D91 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -189,6 +192,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6075A5D224B93450000C297C /* Assets.xcassets in Resources */,
+				0B25681C2E9F547200878D41 /* GoogleService-Info 2.plist in Resources */,
 				6075A5D024B9344E000C297C /* Main.storyboard in Resources */,
 				9165AFCD2B62B9300038FBB0 /* GoogleService-Info.plist in Resources */,
 			);
@@ -197,7 +201,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		5CC3B8A7A0833B6DB5F2FA2F /* [CP] Check Pods Manifest.lock */ = {
+		493A11E9BEF896CA6B6EB5A0 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -219,7 +223,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		62B05F14D7CFEF5EE3849DD0 /* [CP] Embed Pods Frameworks */ = {
+		5D80C3CC63E2683880055D91 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -227,9 +231,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-dummy/Pods-dummy-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-dummy/Pods-dummy-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -384,13 +392,13 @@
 		};
 		6075A5DA24B93450000C297C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C4D020D2B03BF886823B22FE /* Pods-dummy.debug.xcconfig */;
+			baseConfigurationReference = 0A39AA03A67AF658A3AA111D /* Pods-dummy.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = dummy/dummy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HRKAC69323;
+				DEVELOPMENT_TEAM = UP47K8DW95;
 				INFOPLIST_FILE = dummy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "PSA Swift";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -398,7 +406,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.psa;
+				PRODUCT_BUNDLE_IDENTIFIER = com.app.psa.io;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -410,13 +418,13 @@
 		};
 		6075A5DB24B93450000C297C /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0F34166EB4D55D73CEE9A6BB /* Pods-dummy.release.xcconfig */;
+			baseConfigurationReference = DEDC81D230C61B68AC8C39AC /* Pods-dummy.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = dummy/dummy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HRKAC69323;
+				DEVELOPMENT_TEAM = UP47K8DW95;
 				INFOPLIST_FILE = dummy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "PSA Swift";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -424,7 +432,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.psa;
+				PRODUCT_BUNDLE_IDENTIFIER = com.app.psa.io;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
